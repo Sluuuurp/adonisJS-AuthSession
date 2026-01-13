@@ -1,0 +1,18 @@
+@layout({title: 'test'}) 
+    
+  <h1>it works</h1>
+
+  @if(auth.user) 
+
+    Logged in as {{ auth.user.fullName }}
+  
+  @else
+    
+  <a href="{{route('auth.register.show')}}">Register</a>
+  @endif
+
+
+
+@end
+
+
