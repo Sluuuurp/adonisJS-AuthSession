@@ -1,18 +1,28 @@
-@layout({title: 'test'}) 
-    
-  <h1>it works</h1>
+@layout({title: 'test'})
 
-  @if(auth.user) 
+  <h1>
+    it works
+  </h1>
+
+  @if(auth.user)
 
     Logged in as {{ auth.user.fullName }}
-  
+    <form method="POST" action="{{ route('auth.logout') }}">
+      {{ csrfField() }}
+
+      <button type="submit">Logout</button>
+    </form>
+
   @else
     
-  <a href="{{route('auth.register.show')}}">Register</a>
+    <a href="{{ route('auth.register.show') }}">Register</a>
+
+    <a href="{{ route('auth.login.show') }}">Login</a>
+
   @endif
-
-
-
+  
+  
+  
 @end
 
 
